@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+    <div class="dashboard-inner">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="dashboard-title">Dashboard</h1>
+                <p class="dashboard-subtitle">Totals and spending by category (all time)</p>
+            </div>
+            <div class="dashboard-header-actions">
+                <a href="{{ url_for('analytics') }}" class="btn-ghost btn-dash">Monthly</a>
+                <a href="{{ url_for('list_expenses') }}" class="btn-ghost btn-dash">All expenses</a>
+                <a href="{{ url_for('add_expense') }}" class="btn-primary btn-dash">Add expense</a>
+            </div>
+        </header>
+
+        <div class="dashboard-total-card">
+            <span class="dashboard-total-label">Total expenses</span>
+            <p class="dashboard-total-value">₹{{ "%.2f"|format(total) }}</p>
+        </div>
+
+        {% if breakdown %}
+        <h2 class="dashboard-section-title">Category charts</h2>
+        <div class="dashboard-chart-wrap">
+            <img src="{{ url_for('category_spending_chart') }}" width="800" height="368" alt="Pie and bar chart of spending by category" class="dashboard-chart-img" loading="lazy">
+        </div>
+
+        <h2 class="dashboard-section-title">By category</h2>
+        <div class="dashboard-breakdown">
+            {% for row in breakdown %}
+            <div class="dash-bar-row">
+                <span class="dash-cat">{{ row.category }}</span>
+                <div class="dash-bar-track">
+                    <div class="dash-bar dash-bar-{{ (loop.index0 % 4) + 1 }}" style="width: {{ row.pct }}%"></div>
+                </div>
+                <div class="dash-meta">
+                    <span class="dash-amt">₹{{ "%.2f"|format(row.amount) }}</span>
+                    <span class="dash-pct">{{ row.pct }}%</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="dashboard-empty">
+            <p>No expenses recorded yet. Add transactions to see your breakdown here.</p>
+            <a href="{{ url_for('add_expense') }}" class="btn-primary">Add your first expense</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

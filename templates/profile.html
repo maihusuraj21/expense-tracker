@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section profile-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Your profile</h1>
+            <p class="auth-subtitle">Update your name, email, or password</p>
+        </div>
+
+        <div class="auth-card">
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <p class="profile-meta">Member since {{ created_at[:10] if created_at else "—" }}</p>
+
+            <form method="post" action="{{ url_for('profile') }}">
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" class="form-input" required
+                           value="{{ name }}">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" class="form-input" required
+                           value="{{ email }}">
+                </div>
+
+                <p class="profile-divider-label">Change password <span class="label-optional">(optional)</span></p>
+
+                <div class="form-group">
+                    <label for="current_password">Current password</label>
+                    <input type="password" id="current_password" name="current_password" class="form-input"
+                           placeholder="Required only when setting a new password" autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <label for="new_password">New password</label>
+                    <input type="password" id="new_password" name="new_password" class="form-input"
+                           placeholder="Min. 8 characters" minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm new password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input"
+                           autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-submit">Save changes</button>
+            </form>
+        </div>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

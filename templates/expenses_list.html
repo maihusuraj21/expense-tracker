@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My expenses — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="expenses-page">
+    <div class="expenses-inner">
+        <header class="expenses-header">
+            <div>
+                <h1 class="expenses-title">My expenses</h1>
+                <p class="expenses-subtitle">All amounts in ₹ (INR)</p>
+            </div>
+            <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+        </header>
+
+        {% if expenses %}
+        <p class="expenses-total">Total: <strong>₹{{ "%.2f"|format(total) }}</strong></p>
+
+        <div class="expense-table-wrap">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expenses %}
+                    <tr>
+                        <td>{{ e.spent_at }}</td>
+                        <td>{{ e.category }}</td>
+                        <td class="expense-amt">₹{{ "%.2f"|format(e.amount) }}</td>
+                        <td class="expense-desc">{{ e.description or "—" }}</td>
+                        <td class="expense-actions">
+                            <a href="{{ url_for('edit_expense', id=e.id) }}" class="link-edit">Edit</a>
+                            <form method="post" action="{{ url_for('delete_expense_view', id=e.id) }}" class="form-inline-delete" onsubmit="return confirm('Delete this expense?');">
+                                <button type="submit" class="btn-link-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="expenses-empty">
+            <p>No expenses yet. Add your first one to get started.</p>
+            <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

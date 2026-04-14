@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'add' %}Add expense{% else %}Edit expense{% endif %} — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section expenses-form-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">{% if mode == 'add' %}Add expense{% else %}Edit expense{% endif %}</h1>
+            <p class="auth-subtitle">Amount, category, date, and optional note</p>
+        </div>
+
+        <div class="auth-card">
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="">
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="text" inputmode="decimal" id="amount" name="amount" class="form-input"
+                           placeholder="0.00" required
+                           value="{% if form_data is defined %}{{ form_data.get('amount', '') }}{% elif expense %}{{ expense.amount }}{% endif %}">
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" class="form-input"
+                           placeholder="e.g. Food, Bills, Transport" required
+                           value="{% if form_data is defined %}{{ form_data.get('category', '') }}{% elif expense %}{{ expense.category }}{% endif %}">
+                </div>
+                <div class="form-group">
+                    <label for="spent_at">Date</label>
+                    <input type="date" id="spent_at" name="spent_at" class="form-input" required
+                           value="{% if form_data is defined %}{{ form_data.get('spent_at', '') }}{% elif expense %}{{ expense.spent_at }}{% endif %}">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description <span class="label-optional">(optional)</span></label>
+                    <textarea id="description" name="description" class="form-input form-textarea" rows="3" placeholder="What was this for?">{% if form_data is defined %}{{ form_data.get('description', '') }}{% elif expense %}{{ expense.description or '' }}{% endif %}</textarea>
+                </div>
+                <button type="submit" class="btn-submit">{% if mode == 'add' %}Add expense{% else %}Save changes{% endif %}</button>
+            </form>
+        </div>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('list_expenses') }}">← Back to expenses</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

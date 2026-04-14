@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Monthly spending — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page analytics-page">
+    <div class="dashboard-inner analytics-inner">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="dashboard-title">Monthly spending</h1>
+                <p class="dashboard-subtitle">
+                    Pandas analysis of {{ row_count }} transaction{% if row_count != 1 %}s{% endif %} (by expense date)
+                </p>
+            </div>
+            <div class="dashboard-header-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn-ghost btn-dash">Dashboard</a>
+                <a href="{{ url_for('list_expenses') }}" class="btn-primary btn-dash">All expenses</a>
+            </div>
+        </header>
+
+        {% if stats.n_months > 0 %}
+        <div class="analytics-stats-grid">
+            <div class="analytics-stat-card">
+                <span class="analytics-stat-label">Months with data</span>
+                <p class="analytics-stat-value">{{ stats.n_months }}</p>
+            </div>
+            <div class="analytics-stat-card">
+                <span class="analytics-stat-label">Average per month</span>
+                <p class="analytics-stat-value">₹{{ "%.2f"|format(stats.avg_monthly) }}</p>
+            </div>
+            <div class="analytics-stat-card">
+                <span class="analytics-stat-label">Highest month</span>
+                <p class="analytics-stat-value analytics-stat-value-sm">{{ stats.max_month_label }}</p>
+                <p class="analytics-stat-sub">₹{{ "%.2f"|format(stats.max_month_total) }}</p>
+            </div>
+        </div>
+
+        <h2 class="dashboard-section-title">Spend by month</h2>
+        <div class="dashboard-breakdown analytics-monthly">
+            {% for row in monthly_rows %}
+            <div class="dash-bar-row analytics-month-row">
+                <span class="dash-cat">{{ row.label }}</span>
+                <div class="dash-bar-track">
+                    <div class="dash-bar dash-bar-{{ (loop.index0 % 4) + 1 }}" style="width: {{ row.bar_pct }}%"></div>
+                </div>
+                <div class="dash-meta">
+                    <span class="dash-amt">₹{{ "%.2f"|format(row.total) }}</span>
+                    <span class="dash-pct">{{ row.transactions }} tx</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2 class="dashboard-section-title">Monthly table</h2>
+        <div class="expense-table-wrap">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total (₹)</th>
+                        <th>Transactions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in monthly_rows %}
+                    <tr>
+                        <td>{{ row.label }}</td>
+                        <td class="expense-amt">₹{{ "%.2f"|format(row.total) }}</td>
+                        <td>{{ row.transactions }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="dashboard-empty">
+            <p>No expenses with valid dates yet. Add expenses to see monthly trends.</p>
+            <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
