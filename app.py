@@ -30,7 +30,7 @@ from database.db import (
     user_by_email,
     user_by_id,
 )
-from charts import category_spending_charts_png
+from charts import category_spending_charts_png, monthly_spending_bar_png
 from expense_analytics import load_expenses_dataframe, monthly_spending_analysis
 
 app = Flask(__name__)
@@ -181,6 +181,18 @@ def category_spending_chart():
     cats = [r["category"] for r in breakdown]
     amts = [float(r["amount"]) for r in breakdown]
     png = category_spending_charts_png(cats, amts)
+    return Response(png, mimetype="image/png")
+
+
+@app.route("/charts/monthly-spending.png")
+@login_required
+def monthly_spending_chart():
+    uid = session["user_id"]
+    df = load_expenses_dataframe(uid)
+    monthly_rows, _stats = monthly_spending_analysis(df)
+    labels = [r["label"] for r in monthly_rows]
+    totals = [float(r["total"]) for r in monthly_rows]
+    png = monthly_spending_bar_png(labels, totals)
     return Response(png, mimetype="image/png")
 
 

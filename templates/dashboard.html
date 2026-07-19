@@ -26,7 +26,12 @@
         {% if breakdown %}
         <h2 class="dashboard-section-title">Category charts</h2>
         <div class="dashboard-chart-wrap">
-            <img src="{{ url_for('category_spending_chart') }}" width="800" height="368" alt="Pie and bar chart of spending by category" class="dashboard-chart-img" loading="lazy">
+            <img
+                src="{{ url_for('category_spending_chart') }}"
+                alt="Pie and bar chart of spending by category"
+                class="dashboard-chart-img"
+                style="max-width:100%;width:100%;height:auto;display:block;"
+                loading="lazy">
         </div>
 
         <h2 class="dashboard-section-title">By category</h2>
@@ -46,7 +51,7 @@
         </div>
         {% else %}
         <div class="dashboard-empty">
-            <p>No expenses recorded yet. Add transactions to see your breakdown here.</p>
+            <p>No expenses recorded yet. Add a transaction to see category charts and breakdowns here.</p>
             <a href="{{ url_for('add_expense') }}" class="btn-primary">Add your first expense</a>
         </div>
         {% endif %}

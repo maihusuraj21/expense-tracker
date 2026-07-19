@@ -36,6 +36,16 @@
             </div>
         </div>
 
+        <h2 class="dashboard-section-title">Monthly chart</h2>
+        <div class="dashboard-chart-wrap">
+            <img
+                src="{{ url_for('monthly_spending_chart') }}"
+                alt="Bar chart of monthly expenses"
+                class="dashboard-chart-img"
+                style="max-width:100%;width:100%;height:auto;display:block;"
+                loading="lazy">
+        </div>
+
         <h2 class="dashboard-section-title">Spend by month</h2>
         <div class="dashboard-breakdown analytics-monthly">
             {% for row in monthly_rows %}
@@ -75,7 +85,7 @@
         </div>
         {% else %}
         <div class="dashboard-empty">
-            <p>No expenses with valid dates yet. Add expenses to see monthly trends.</p>
+            <p>No expenses with valid dates yet. Add expenses to see monthly charts and trends.</p>
             <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
         </div>
         {% endif %}
